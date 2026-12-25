@@ -4,6 +4,11 @@ class LoginPage:
     def __init__(self, page: Page):
         self.page = page
 
+    def open(self):
+        self.page.goto("/auth/login")
+
+        return self
+
     def fill_email(self, email: str):
         email_field = self.page.locator("input[id='email']")
         email_field.fill(email)
