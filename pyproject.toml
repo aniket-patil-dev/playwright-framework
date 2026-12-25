@@ -14,6 +14,11 @@ dependencies = [
 [project.scripts]
 playwright-framework = "playwright_framework:main"
 
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+base_url = "https://practicesoftwaretesting.com"
+
 [build-system]
 requires = ["uv_build>=0.13.17,<0.14.0"]
 build-backend = "uv_build"

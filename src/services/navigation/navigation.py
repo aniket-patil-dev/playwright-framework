@@ -16,9 +16,7 @@ class Navigation:
         category_btn = self.page.locator("li[class='nav-item dropdown']")
         category_btn.click()
 
-        dropdown = self.page.locator("ul[class='dropdown-menu show']")
-        if dropdown.is_visible() and dropdown.is_enabled():
-            dropdown.locator("li").nth(number).click()
+        self.page.locator("ul.dropdown-menu.show li").nth(number).click()
 
         return self
 
