@@ -18,7 +18,6 @@ class ProductPage:
         )
         in_stock.first.click()
 
-        # The home page cards also use product-name, so wait for the detail page
         expect(self.add_button).to_be_visible()
 
         return self
@@ -30,8 +29,6 @@ class ProductPage:
 
     def add_to_cart(self):
         self.add_button.click()
-
-        # Wait for the site to confirm before moving on
         expect(self.added_message).to_be_visible()
 
         return self

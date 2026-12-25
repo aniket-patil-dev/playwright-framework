@@ -19,7 +19,7 @@ class LoginPage:
 
 
     def submit(self):
-        submit_btn = self.page.locator("input[class='btnSubmit']")
+        submit_btn = self.page.get_by_test_id("login-submit")
         submit_btn.click()
 
         return self

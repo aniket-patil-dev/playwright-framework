@@ -1,6 +1,5 @@
 import pytest
 from playwright.sync_api import Page, expect
-
 from services.checkout.checkout import CartPage
 from services.productDetail.product_page import ProductPage
 
