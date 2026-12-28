@@ -78,7 +78,15 @@ class PaymentStep:
         self.finish_button.click()
         expect(self.success_message).to_be_visible()
 
-        self.finish_button.click()
+        # The site hides invoice errors, so check the API response ourselves
+        with self.page.expect_response(
+            lambda r: r.request.method == "POST" and r.url.endswith("/invoices")
+        ) as info:
+            self.finish_button.click()
+
+        response = info.value
+        assert response.ok, f"Invoice failed: {response.status} {response.text()}"
+
         expect(self.confirmation).to_contain_text(re.compile(r"INV-\d+"))
 
         return self

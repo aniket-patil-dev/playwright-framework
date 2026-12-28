@@ -1,0 +1,47 @@
+# Virtual environments (created by uv)
+.venv/
+venv/
+ENV/
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Testing, linting & type-checking caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+allure-results/
+allure-report/
+test-results/
+results/
+reports/
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+#Docker
+.dockerignore
+Dockerfile
+
+#Github Actions workflow
+.github
