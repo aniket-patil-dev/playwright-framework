@@ -53,6 +53,20 @@ def registered_user(playwright: Playwright) -> dict:
     api = playwright.request.new_context(
         base_url="https://api.practicesoftwaretesting.com"
     )
+
+    # Invoices are rejected unless city and state match the site's own postcode
+    # lookup, so take them from it instead of hardcoding them
+    lookup = api.get(
+        "/postcode-lookup",
+        params={
+            "country": user["address"]["country"],
+            "postcode": user["address"]["postal_code"],
+        },
+    )
+    assert lookup.ok, lookup.text()
+    found = lookup.json()
+    user["address"].update(city=found["city"], state=found["state"])
+
     response = api.post("/users/register", data=user)
     assert response.status == 201, response.text()  
     api.dispose()
