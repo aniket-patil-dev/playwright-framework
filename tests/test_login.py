@@ -18,11 +18,22 @@ def login_page(page: Page) -> LoginPage:
     return LoginPage(page).open()
 
 
+def login_to_shared_account(page: Page, login_page: LoginPage, email: str, password: str):
+    """Log in to a public demo account, skipping if someone else has locked it."""
+    login_page.login(email, password)
+
+    error = page.get_by_test_id("login-error")
+    expect(error.or_(page.get_by_test_id("nav-menu"))).to_be_visible()
+
+    if error.is_visible() and "Account locked" in error.inner_text():
+        pytest.skip(f"Shared demo account is locked: {email}")
+
+
 @pytest.mark.parametrize("name, email, password", CUSTOMERS)
 def test_customer_login(
     page: Page, login_page: LoginPage, name: str, email: str, password: str
 ):
-    login_page.login(email, password)
+    login_to_shared_account(page, login_page, email, password)
 
 
 
@@ -34,7 +45,7 @@ def test_customer_login(
 
 def test_admin_login(page: Page, login_page: LoginPage):
     name, email, password = ADMIN
-    login_page.login(email, password)
+    login_to_shared_account(page, login_page, email, password)
 
     expect(page).to_have_url(re.compile(r"/admin/dashboard$"))
     expect(page.get_by_test_id("nav-menu")).to_contain_text(name)

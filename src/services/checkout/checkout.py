@@ -45,6 +45,7 @@ class BillingAddressStep:
 
     def complete(self, address: dict):
         expect(self.street).not_to_have_value("")
+        expect(self.page.get_by_test_id("city")).to_have_value(address["city"])
         self.page.get_by_test_id("house_number").fill(address["house_number"])
 
         expect(self.proceed_button).to_be_enabled()
