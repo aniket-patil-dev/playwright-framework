@@ -1,8 +1,28 @@
+from pathlib import Path
 from uuid import uuid4
 
+import allure
 import pytest
 from playwright.sync_api import Playwright, expect
 expect.set_options(timeout=15_000)
+
+ATTACHMENT_TYPES = {
+    ".png": allure.attachment_type.PNG,
+    ".webm": allure.attachment_type.WEBM,
+}
+
+
+@pytest.fixture(autouse=True)
+def attach_failure_artifacts(output_path: str):
+    """Embed the screenshot and video of a failed test in the Allure report."""
+    yield
+    # Runs after the browser context closes, so the files are complete.
+    # Passing tests leave no files here.
+    for file in sorted(Path(output_path).glob("*")):
+        if file.suffix in ATTACHMENT_TYPES:
+            allure.attach.file(
+                str(file), name=file.name, attachment_type=ATTACHMENT_TYPES[file.suffix]
+            )
 
 
 @pytest.fixture(scope="session", autouse=True)
@@ -34,7 +54,7 @@ def registered_user(playwright: Playwright) -> dict:
         base_url="https://api.practicesoftwaretesting.com"
     )
     response = api.post("/users/register", data=user)
-    assert response.status == 201, response.text()
+    assert response.status == 201, response.text()  
     api.dispose()
 
     return user
